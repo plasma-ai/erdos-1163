@@ -20,12 +20,10 @@ project:
     here. A known estimate of Erdős and Turán gives a stronger lower bound
     for the same count.
   authors:
-    - "Ryan Pettry"
+    - "Plasma AI"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Ryan Pettry"
-    - "Jacob Parish"
-    - "Andrew Turner"
+    - "Plasma AI"
 
 classification:
   arxiv: ["math.GR", "math.CO", "math.PR"]
