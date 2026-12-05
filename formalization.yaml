@@ -17,8 +17,9 @@ project:
     distinct subgroup orders has eventual lower and upper bounds
     ((log 2)²/4) √(n/log n) and 125 √(n/log n). The order laws do not use
     these bounds, and the sharp constant of this count is not determined
-    here. A known estimate of Erdős and Turán gives a stronger lower bound
-    for the same count.
+    here. The lower bound formalizes a construction of Beals, Chang,
+    Gasarch and Torán, and a known estimate of Erdős and Turán gives a
+    stronger lower bound for the same count.
   authors:
     - "Ryan Pettry"
   license: "Apache-2.0"
@@ -91,20 +92,25 @@ sources:
       Theorem I counts distinct element orders of S_n,
       which also occur as orders of cyclic subgroups. It implies the
       distinct-subgroup-order lower bound with every constant below 2π/√6
-      in place of (log 2)²/4. The Lean proof uses a disjoint prime-cycle
-      construction and Chebyshev's lower bound.
+      in place of (log 2)²/4. The Lean proof does not use this theorem.
+      It formalizes the prime-cycle construction of Beals, Chang, Gasarch
+      and Torán instead.
   - title: "On finding the number of graph automorphisms"
     authors: ["Robert Beals", "Richard Chang", "William Gasarch", "Jacobo Torán"]
     id: "https://doi.org/10.4086/cjtcs.1999.001"
+    location: "Section 7"
     type: "paper"
-    relationship: "background"
+    relationship: "formalizes"
     note: >-
-      Chicago J. Theoret. Comput. Sci. 1999, Article 1. The authors encode
+      Chicago J. Theoret. Comput. Sci. 1999, Article 1. Section 6 encodes
       the order of every subgroup of S_n in O(√(n log n)) bits, so the
       logarithm of the number of distinct subgroup orders is
       O(√(n log n)). The upper bounds here improve this by a factor of
-      log n. They also remark that disjoint cycles of prime lengths give
-      the lower bound Ω(√(n/log n)), the construction used here.
+      log n. Section 7 remarks that disjoint cycles of prime lengths give
+      exp(Ω(√(n/log n))) distinct orders. The Lean theorem
+      distinct_order_count_lower formalizes this lower bound with the
+      explicit constant (log 2)²/4, using the same construction and
+      Chebyshev's lower bound for the number of primes.
   - title: "Integer sequences realized by the subgroup pattern of the symmetric group"
     authors: ["Liam Naughton", "Götz Pfeiffer"]
     id: "https://cs.uwaterloo.ca/journals/JIS/VOL16/Naughton/naughton2.html"
@@ -183,6 +189,35 @@ sources:
       Bull. Austral. Math. Soc. 38 (1988), 207–220. Theorem 3.1 concerns
       the minimal permutation degrees of direct products of nonabelian
       simple groups. The blueprint cites it for the same reduction.
+  - title: "On the limit of the degree of primitive groups"
+    authors: ["W. A. Manning"]
+    id: "https://doi.org/10.1090/s0002-9947-1911-1500896-4"
+    location: "§1, p. 375; §§4–6 and 8, pp. 377–379; §10, p. 380"
+    type: "paper"
+    relationship: "adapts"
+    note: >-
+      Trans. Amer. Math. Soc. 12 (1911), 375–386. Sections 1 to 8 study
+      prime-order generators that join an orbit of an intransitive
+      subgroup to another orbit while adding as few new points as
+      possible. Under stated side conditions, such a generator has at most
+      one new point in each cycle. Section 10 applies this to a primitive
+      group containing an element of prime order p and degree pq. The
+      theorem stated on page 375 bounds the degree of such a group, when
+      it is simply transitive and q < 2p + 3, by the larger of
+      qp + q² − q and 2q² − p². The Lean upper-bound proofs adapt
+      this orbit-merging argument to conjugation-stable families of
+      permutations of prime order p > 2 with at most q < p nontrivial
+      cycles. A bridge that adds the fewest points adds at most q of them
+      (exists_prime_bridge_card_sdiff_le). In the large-prime fixed-point
+      induction, when the given element fixes a point, merging gives a
+      subgroup containing it that fixes exactly one point and whose
+      nontrivial orbits all meet its support
+      (exists_terminal_support_of_prime_order). Merging also gives a
+      transitive support of size at most pq + q², slightly above
+      Manning's qp + q² − q. By Jordan's criterion, a primitive group of
+      degree above pq + q² containing such an element is then doubly
+      transitive (is_two_pretransitive_of_prime_order_small_motion). The
+      induction uses this through its alternating-image threshold.
   - title: "Mathlib"
     authors: ["The Mathlib Community"]
     id: "https://github.com/leanprover-community/mathlib4"
@@ -196,14 +231,18 @@ sources:
   - title: "The law of uniform subgroup orders (blueprint)"
     authors: ["Plasma AI"]
     id: "https://github.com/plasma-ai/erdos-1163/blob/main/blueprint/proof.md"
-    type: "original-proof"
+    type: "other"
     relationship: "other"
     note: >-
-      The blueprint accompanies the Lean development. Not refereed. It
-      describes the parity, prime-factor, and exponent limits and the
-      total-variation transfer. It gives the elementary distinct-order lower
-      bound and both upper bounds by counting valuations in dyadic prime
-      ranges.
+      The blueprint accompanies the Lean development. Not refereed. Plasma
+      AI derived the four order laws from Sarid's subgroup count, through
+      the vendored Erdős Problem 1162 proof, and from Plasma AI's
+      concentration and Gaussian limits for the logarithm of the order.
+      Plasma AI proved the two distinct-order upper bounds. They count
+      prime valuations in dyadic ranges and adapt Manning's orbit-merging
+      argument for large primes. The distinct-order lower bound is known.
+      Its Lean proof formalizes the construction of Beals, Chang, Gasarch
+      and Torán.
 
 related_formalizations:
   - id: "https://github.com/plasma-ai/erdos-1162/tree/06da04c85f98077d6ae3e5393f5b7a9915169efa"

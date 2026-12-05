@@ -316,6 +316,7 @@ construct a subgroup fixing one point. The induction applies to primitive
 quotients of the supported orbits. When the supported action is transitive,
 the ambient group is doubly transitive and the Sylow normalizer gives the
 required fixed-point bound.
+[Manning, §§1–8 and 10][manning] ·
 [Fixed-point induction](../Erdos1163/LargePrimeFixedPointInduction.lean)
 
 The valuation encoding of Section 6 applies with these range budgets.
@@ -367,3 +368,4 @@ The sharp constant of this count is not determined here.
 [maroti]: https://www.renyi.hu/~maroti/primitive.pdf
 [minimum-degree]: https://arxiv.org/abs/1301.5166
 [direct-products]: https://www.cambridge.org/core/journals/bulletin-of-the-australian-mathematical-society/article/on-minimal-faithful-permutation-representations-of-finite-groups/0C55A2C207214D2BFE4768F1D11B9EA0
+[manning]: https://doi.org/10.1090/s0002-9947-1911-1500896-4
