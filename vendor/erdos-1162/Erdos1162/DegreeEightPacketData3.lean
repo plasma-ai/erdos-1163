@@ -1,0 +1,179 @@
+module
+
+public import Erdos1162.DegreeEightPacketProperData
+
+/-!
+# Degree-eight packet blocks 30 to 39
+
+Data for the degree-eight packet certificate: the quotient blocks `degreeEightPacketBlock30` to
+`degreeEightPacketBlock39`, each for one transitive section mask, with kernel checks
+`degreeEightPacketBlock30_checked` to `degreeEightPacketBlock39_checked` of
+`check sylowProperPacket`. `DegreeEightPacketData` collects all blocks.
+-/
+
+@[expose] public section
+
+namespace Erdos1162.TreeSylowEight
+
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 10000
+
+def degreeEightPacketBlock30 : DegreeEightQuotientBlock :=
+  ⟨⟨5316917053780787809728396314997161985, 5316917053780787809728396314997161985, 5070602400912917605986812821505, [⟨41⟩, ⟨102⟩, ⟨28⟩], [⟨41⟩, ⟨102⟩, ⟨28⟩]⟩, [
+    (1, .top 5070602400912917605986812821505),
+    (268435457, .nonnormal ⟨41⟩ ⟨28⟩),
+    (2199023255553, .nonnormal ⟨28⟩ ⟨41⟩),
+    (36028797018963969, .nonnormal ⟨28⟩ ⟨55⟩),
+    (5316911983139663491615228241121378305, .nonnormal ⟨41⟩ ⟨122⟩)]⟩
+
+theorem degreeEightPacketBlock30_checked : degreeEightPacketBlock30.check sylowProperPacket = true := by
+  decide +kernel
+
+def degreeEightPacketBlock31 : DegreeEightQuotientBlock :=
+  ⟨⟨6646146317219326225412928430176993285, 6646146317219326225412928430176993285, 5070602400912917605986812821505, [⟨41⟩, ⟨100⟩, ⟨28⟩, ⟨2⟩], [⟨41⟩, ⟨100⟩, ⟨28⟩, ⟨2⟩]⟩, [
+    (1, .top 1329233066387316785821413048166907905),
+    (5, .nonnormal ⟨41⟩ ⟨2⟩),
+    (268435457, .nonnormal ⟨41⟩ ⟨28⟩),
+    (1073741825, .top 1329233066387316785821413048166907905),
+    (1342177285, .nonnormal ⟨41⟩ ⟨2⟩),
+    (2199023255553, .nonnormal ⟨2⟩ ⟨41⟩),
+    (36028797018963969, .nonnormal ⟨2⟩ ⟨55⟩),
+    (604462909807314587353089, .nonnormal ⟨2⟩ ⟨79⟩),
+    (604462909809514684350465, .nonnormal ⟨2⟩ ⟨41⟩),
+    (2417851639229258349412353, .nonnormal ⟨2⟩ ⟨81⟩),
+    (2417851675258056442118145, .nonnormal ⟨2⟩ ⟨55⟩),
+    (1267650600228229401496703205377, .nonnormal ⟨41⟩ ⟨100⟩),
+    (1329227995784915872903807060280344577, .top 1329233066387316785821413048166907905),
+    (1329227995785520335849643171886661633, .nonnormal ⟨2⟩ ⟨55⟩),
+    (1329227995787333724543038517653012481, .nonnormal ⟨2⟩ ⟨41⟩),
+    (1329229263435516101133208557251985409, .nonnormal ⟨41⟩ ⟨28⟩),
+    (5316911983139663491615228241121378305, .nonnormal ⟨41⟩ ⟨122⟩),
+    (5316913250790263719844629738898325505, .nonnormal ⟨41⟩ ⟨100⟩),
+    (6646139978924579364519035301401722885, .nonnormal ⟨41⟩ ⟨2⟩)]⟩
+
+theorem degreeEightPacketBlock31_checked : degreeEightPacketBlock31.check sylowProperPacket = true := by
+  decide +kernel
+
+def degreeEightPacketBlock32 : DegreeEightQuotientBlock :=
+  ⟨⟨6646146317342154977603769604746772485, 6646146317342154977603769604746772485, 5070602400912917605986812821505, [⟨43⟩, ⟨100⟩, ⟨28⟩, ⟨2⟩], [⟨43⟩, ⟨100⟩, ⟨28⟩, ⟨2⟩]⟩, [
+    (1, .top 1329233066387316785821413048166907905),
+    (5, .nonnormal ⟨43⟩ ⟨2⟩),
+    (268435457, .nonnormal ⟨43⟩ ⟨28⟩),
+    (1073741825, .top 1329233066387316785821413048166907905),
+    (1342177285, .nonnormal ⟨43⟩ ⟨2⟩),
+    (151115727460625813602305, .nonnormal ⟨2⟩ ⟨43⟩),
+    (9671406565924233726132225, .nonnormal ⟨2⟩ ⟨53⟩),
+    (1267650600228229401496703205377, .nonnormal ⟨43⟩ ⟨100⟩),
+    (1329227995784915872903807060280344577, .top 1329233066387316785821413048166907905),
+    (1329227995784925317637335749524193281, .nonnormal ⟨2⟩ ⟨49⟩),
+    (1329227995939658377814620332131090433, .nonnormal ⟨2⟩ ⟨47⟩),
+    (1329229263435516101133208557251985409, .nonnormal ⟨43⟩ ⟨28⟩),
+    (5316911983139663491615228241121378305, .nonnormal ⟨43⟩ ⟨122⟩),
+    (5316913250790263719844629738898325505, .nonnormal ⟨43⟩ ⟨100⟩),
+    (6646139978924579364519035301401722885, .nonnormal ⟨43⟩ ⟨2⟩)]⟩
+
+theorem degreeEightPacketBlock32_checked : degreeEightPacketBlock32.check sylowProperPacket = true := by
+  decide +kernel
+
+def degreeEightPacketBlock33 : DegreeEightQuotientBlock :=
+  ⟨⟨21267648249473872990920982019843293185, 21267648249473872990920982019843293185, 1073741825, [⟨55⟩, ⟨43⟩, ⟨30⟩], [⟨55⟩, ⟨43⟩, ⟨30⟩]⟩, [
+    (1, .top 1073741825),
+    (36028797018963969, .nonnormal ⟨43⟩ ⟨55⟩),
+    (2417851639229258349412353, .nonnormal ⟨43⟩ ⟨81⟩),
+    (316912650057057350374175801345, .nonnormal ⟨43⟩ ⟨98⟩),
+    (21267647932558653966460912964485513217, .nonnormal ⟨43⟩ ⟨124⟩)]⟩
+
+theorem degreeEightPacketBlock33_checked : degreeEightPacketBlock33.check sylowProperPacket = true := by
+  decide +kernel
+
+def degreeEightPacketBlock34 : DegreeEightQuotientBlock :=
+  ⟨⟨21267648249481579892993997085998055425, 21267648249481579892993997085998055425, 1073741825, [⟨53⟩, ⟨41⟩, ⟨30⟩], [⟨53⟩, ⟨41⟩, ⟨30⟩]⟩, [
+    (1, .top 1073741825),
+    (2199023255553, .nonnormal ⟨53⟩ ⟨41⟩),
+    (604462909807314587353089, .nonnormal ⟨53⟩ ⟨79⟩),
+    (316912650057057350374175801345, .nonnormal ⟨41⟩ ⟨98⟩),
+    (21267647932558653966460912964485513217, .nonnormal ⟨41⟩ ⟨124⟩)]⟩
+
+theorem degreeEightPacketBlock34_checked : degreeEightPacketBlock34.check sylowProperPacket = true := by
+  decide +kernel
+
+def degreeEightPacketBlock35 : DegreeEightQuotientBlock :=
+  ⟨⟨22596881315871465646218128813266567185, 22596881315871465646218128813266567185, 1073741825, [⟨53⟩, ⟨41⟩, ⟨26⟩, ⟨4⟩], [⟨53⟩, ⟨41⟩, ⟨26⟩, ⟨4⟩]⟩, [
+    (1, .top 1329233066387316785821413048166907905),
+    (17, .nonnormal ⟨41⟩ ⟨4⟩),
+    (67108865, .nonnormal ⟨41⟩ ⟨26⟩),
+    (2199023255553, .nonnormal ⟨4⟩ ⟨41⟩),
+    (36028797018963969, .nonnormal ⟨4⟩ ⟨55⟩),
+    (604462909807314587353089, .nonnormal ⟨4⟩ ⟨79⟩),
+    (2417851639229258349412353, .nonnormal ⟨4⟩ ⟨81⟩),
+    (316912650057057350374175801345, .nonnormal ⟨41⟩ ⟨98⟩),
+    (5070602400912917605986812821505, .top 1329233066387316785821413048166907905),
+    (5070602400912953636982855041025, .nonnormal ⟨4⟩ ⟨41⟩),
+    (5070605423227466642559749586945, .nonnormal ⟨4⟩ ⟨79⟩),
+    (5387515050969974956360988622865, .nonnormal ⟨41⟩ ⟨4⟩),
+    (1329227995784915872903807060280344577, .top 1329233066387316785821413048166907905),
+    (1329227995785520335849643171886661633, .nonnormal ⟨4⟩ ⟨55⟩),
+    (1329227995787333724543038517653012481, .nonnormal ⟨4⟩ ⟨41⟩),
+    (1329228312697565929961157434523254785, .nonnormal ⟨41⟩ ⟨26⟩),
+    (21267647932558653966460912964485513217, .nonnormal ⟨41⟩ ⟨124⟩),
+    (21267653003161054879378518951365443585, .nonnormal ⟨41⟩ ⟨26⟩),
+    (22596875928343569839364720024765857809, .nonnormal ⟨41⟩ ⟨4⟩)]⟩
+
+theorem degreeEightPacketBlock35_checked : degreeEightPacketBlock35.check sylowProperPacket = true := by
+  decide +kernel
+
+def degreeEightPacketBlock36 : DegreeEightQuotientBlock :=
+  ⟨⟨22596881316052096164145836422928007185, 22596881316052096164145836422928007185, 1073741825, [⟨45⟩, ⟨98⟩, ⟨26⟩, ⟨4⟩], [⟨45⟩, ⟨98⟩, ⟨26⟩, ⟨4⟩]⟩, [
+    (1, .top 1329233066387316785821413048166907905),
+    (17, .nonnormal ⟨45⟩ ⟨4⟩),
+    (67108865, .nonnormal ⟨45⟩ ⟨26⟩),
+    (316912650057057350374175801345, .nonnormal ⟨45⟩ ⟨98⟩),
+    (5070602400912917605986812821505, .top 1329233066387316785821413048166907905),
+    (5070602400912919892970998595585, .nonnormal ⟨4⟩ ⟨45⟩),
+    (5070641124318077137077565128705, .nonnormal ⟨4⟩ ⟨75⟩),
+    (5387515050969974956360988622865, .nonnormal ⟨45⟩ ⟨4⟩),
+    (1329227995784915872903807060280344577, .top 1329233066387316785821413048166907905),
+    (1329227995784925317637335749524193281, .nonnormal ⟨4⟩ ⟨49⟩),
+    (1329227995939658377814620332131090433, .nonnormal ⟨4⟩ ⟨47⟩),
+    (1329228312697565929961157434523254785, .nonnormal ⟨45⟩ ⟨26⟩),
+    (21267647932558653966460912964485513217, .nonnormal ⟨45⟩ ⟨124⟩),
+    (21267653003161054879378518951365443585, .nonnormal ⟨45⟩ ⟨26⟩),
+    (22596875928343569839364720024765857809, .nonnormal ⟨45⟩ ⟨4⟩)]⟩
+
+theorem degreeEightPacketBlock36_checked : degreeEightPacketBlock36.check sylowProperPacket = true := by
+  decide +kernel
+
+def degreeEightPacketBlock37 : DegreeEightQuotientBlock :=
+  ⟨⟨79753679747094952374228423616820674755, 79753679747094952374228423616820674755, 65, [⟨122⟩, ⟨6⟩, ⟨1⟩], [⟨122⟩, ⟨6⟩, ⟨1⟩]⟩, [
+    (1, .top 65),
+    (3, .nonnormal ⟨122⟩ ⟨1⟩),
+    (129, .nonnormal ⟨122⟩ ⟨7⟩),
+    (5316911983139663491615228241121378305, .nonnormal ⟨1⟩ ⟨122⟩),
+    (21267647932558653966460912964485513217, .nonnormal ⟨1⟩ ⟨124⟩)]⟩
+
+theorem degreeEightPacketBlock37_checked : degreeEightPacketBlock37.check sylowProperPacket = true := by
+  decide +kernel
+
+def degreeEightPacketBlock38 : DegreeEightQuotientBlock :=
+  ⟨⟨86399819726020145646426823719072563265, 86399819726020145646426823719072563265, 1329227995784915872903807060280344577, [⟨49⟩, ⟨120⟩, ⟨6⟩], [⟨49⟩, ⟨120⟩, ⟨6⟩]⟩, [
+    (1, .top 1329227995784915872903807060280344577),
+    (65, .nonnormal ⟨49⟩ ⟨6⟩),
+    (36028797018963969, .nonnormal ⟨6⟩ ⟨55⟩),
+    (604462909807314587353089, .nonnormal ⟨6⟩ ⟨79⟩),
+    (85070591730234615865843651857942052865, .nonnormal ⟨49⟩ ⟨126⟩)]⟩
+
+theorem degreeEightPacketBlock38_checked : degreeEightPacketBlock38.check sylowProperPacket = true := by
+  decide +kernel
+
+def degreeEightPacketBlock39 : DegreeEightQuotientBlock :=
+  ⟨⟨86399819726176692095297503647445811265, 86399819726176692095297503647445811265, 1329227995784915872903807060280344577, [⟨41⟩, ⟨120⟩, ⟨6⟩], [⟨41⟩, ⟨120⟩, ⟨6⟩]⟩, [
+    (1, .top 1329227995784915872903807060280344577),
+    (65, .nonnormal ⟨41⟩ ⟨6⟩),
+    (2199023255553, .nonnormal ⟨6⟩ ⟨41⟩),
+    (2417851639229258349412353, .nonnormal ⟨6⟩ ⟨81⟩),
+    (85070591730234615865843651857942052865, .nonnormal ⟨41⟩ ⟨126⟩)]⟩
+
+theorem degreeEightPacketBlock39_checked : degreeEightPacketBlock39.check sylowProperPacket = true := by
+  decide +kernel
+
+end Erdos1162.TreeSylowEight

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos1163.uniform_subgroup_order", "Erdos1163.uniform_subgroup_prime_factors", "Erdos1163.uniform_subgroup_exponent_gaussian", "Erdos1163.uniform_subgroup_order_total_variation_model", "Erdos1163.distinct_order_count_lower", "Erdos1163.distinct_order_count_upper", "Erdos1163.distinct_order_count_upper_explicit"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

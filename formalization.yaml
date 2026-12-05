@@ -1,0 +1,393 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1163: the law of uniform subgroup orders"
+  description: >-
+    A Lean proof of the complete asymptotic order law for a uniformly
+    chosen subgroup of the labelled symmetric group S_n, answering Erdős
+    Problem 1163 under uniform subgroup sampling. With probability tending
+    to one, the odd part of its order is 1 in even degree and 3 in odd
+    degree, and the prime-factor sets are {2} and {2, 3}, respectively.
+    The exponent of two is asymptotically normal with explicit scale and
+    center asymptotic to 3n/8. The entire order distribution approaches an
+    explicit finite configuration law in total variation. For the related
+    reading that asks about the set of distinct attainable orders, the
+    project bounds the size of that set: the logarithm of the number of
+    distinct subgroup orders has eventual lower and upper bounds
+    ((log 2)²/4) √(n/log n) and 125 √(n/log n). The order laws do not use
+    these bounds, and the sharp constant of this count is not determined
+    here. A known estimate of Erdős and Turán gives a stronger lower bound
+    for the same count.
+  authors:
+    - "Ryan Pettry"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Pettry"
+    - "Jacob Parish"
+    - "Andrew Turner"
+
+classification:
+  arxiv: ["math.GR", "math.CO", "math.PR"]
+  msc2020: ["20B30", "20D60", "60F05"]
+
+sources:
+  - title: "Erdős Problem #1163"
+    authors: ["Thomas F. Bloom"]
+    id: "https://www.erdosproblems.com/1163"
+    relationship: "background"
+    note: >-
+      Accessed 2026-11-25. The entry recorded one partial proof claim.
+      Bloom's catalog entry supplies the problem number and reproduces the
+      question from entry 5.74 of the 1999 conference booklet.
+  - title: "Proof claim for Erdős Problem 1163"
+    authors: ["tienxion"]
+    id: "https://www.erdosproblems.com/forum/thread/1163/proof-claims"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      Posted 2026-09-04, with AI assistance credited to GPT-6. The claim
+      gives n²/16 + O(n log n) for the base-two logarithm of the number of
+      subgroups of order 2^j uniformly for ⌊n/4⌋ ≤ j ≤ ⌊n/2⌋. It leaves the
+      uniform subgroup order law open.
+  - title: "Erdős Problem 1163 on Erdős Problems AI"
+    authors: ["Plasma AI"]
+    id: "https://erdosproblems.ai/wiki/problems/group_theory/E1163"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Accessed 2026-12-03. Plasma AI's wiki. It reproduces the same
+      question about the arithmetic structure of subgroup orders.
+  - title: "Some of Paul's favorite problems"
+    contributors:
+      - name: "Paul Erdős"
+        role: "Co-poser of the problem in entry 5.74"
+      - name: "Pál Turán"
+        role: "Co-poser of the problem in entry 5.74"
+    id: "https://web.math.pmf.unizg.hr/~vjekovac/EP/Some_of_Pauls_favorite_problems.pdf"
+    type: "book"
+    relationship: "background"
+    note: >-
+      The 1999 Budapest conference booklet attributes the question about the
+      arithmetic structure of subgroup orders to Erdős and Turán. Problem
+      5.73 asks for a count of all subgroups and a statistical theorem on
+      their orders. Bloom cites the booklet as Va99.
+  - title: "On some problems of a statistical group-theory. II"
+    authors: ["Paul Erdős", "Pál Turán"]
+    id: "https://www.renyi.hu/~p_erdos/1967-14.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The authors use arithmetical structure for almost-all statements on
+      prime factors of permutation orders. Together with Problems 5.73 and
+      5.74 this supports the uniform-subgroup reading.
+  - title: "On some problems of a statistical group-theory. IV"
+    authors: ["Paul Erdős", "Pál Turán"]
+    id: "https://www.renyi.hu/~p_erdos/1968-11.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Acta Math. Acad. Sci. Hungar. 19 (1968), 413–435.
+      Theorem I counts distinct element orders of S_n,
+      which also occur as orders of cyclic subgroups. It implies the
+      distinct-subgroup-order lower bound with every constant below 2π/√6
+      in place of (log 2)²/4. The Lean proof uses a disjoint prime-cycle
+      construction and Chebyshev's lower bound.
+  - title: "On finding the number of graph automorphisms"
+    authors: ["Robert Beals", "Richard Chang", "William Gasarch", "Jacobo Torán"]
+    id: "https://doi.org/10.4086/cjtcs.1999.001"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Chicago J. Theoret. Comput. Sci. 1999, Article 1. The authors encode
+      the order of every subgroup of S_n in O(√(n log n)) bits, so the
+      logarithm of the number of distinct subgroup orders is
+      O(√(n log n)). The upper bounds here improve this by a factor of
+      log n. They also remark that disjoint cycles of prime lengths give
+      the lower bound Ω(√(n/log n)), the construction used here.
+  - title: "Integer sequences realized by the subgroup pattern of the symmetric group"
+    authors: ["Liam Naughton", "Götz Pfeiffer"]
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL16/Naughton/naughton2.html"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      J. Integer Seq. 16 (2013), Article 13.5.8. Tabulates the number of
+      distinct subgroup orders through degree 13, OEIS A218913.
+  - title: "Subgroups of symmetric groups: enumeration and asymptotic properties"
+    authors: ["Colva M. Roney-Dougal", "Gareth Tracey"]
+    id: "https://arxiv.org/abs/2503.05416"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Studies random subgroups under the same uniform sampling rule.
+      Theorem 1 gives the logarithmic subgroup-count asymptotic. Theorem 4
+      bounds the probability of nilpotence away from one for n ≡ 3 mod 4.
+      Theorem 5 shows that a uniform nilpotent subgroup is a 2-group with
+      probability tending to one. Theorem 6 gives high-probability lower
+      bounds on the order of the Sylow 2-subgroup and on the size of an
+      elementary abelian 2-section.
+  - title: "Precise asymptotics for subgroups of the symmetric group: The critical model, section capacity, and global reduction"
+    authors: ["Amir Sarid"]
+    id: "https://github.com/aimir/symmetric-subgroup-asymptotics/blob/b1f33ddf5ce490475e4e915dc7b635d1a2d2fc84/paper/main.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The order laws here rest on Sarid's critical family and relative
+      counting theorem. The vendored Erdős Problem 1162 counting proof
+      follows his mathematics. The log-order concentration and Gaussian
+      limit used here are Plasma AI's results from the Erdős Problem 1162
+      formalization.
+  - title: "Erdős problem #1162: working notes"
+    authors: ["Max Marquardt"]
+    id: "https://github.com/incrediblecrab/armchair-mathematics/blob/5ac76da237c3309e3a6ad9422406ad7622e2148b/NOTES.md#L444-L473"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Section 9.7 predicts under unproved typicality premises that a uniform
+      subgroup is a 2-group along even degrees and lies in the three-point
+      S₃ family along odd degrees. Section 9.6 predicts the even-degree
+      centering correction r²/24 − r/8 and scale n^(1/4).
+  - title: "The probability of generating the symmetric group"
+    authors: ["John D. Dixon"]
+    id: "https://link.springer.com/article/10.1007/BF01110210"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Dixon's 1969 theorem gives the order law for the subgroup generated by
+      a fixed number of at least two independent uniform permutations.
+  - title: "On the orders of primitive groups"
+    authors: ["Attila Maróti"]
+    id: "https://doi.org/10.1016/s0021-8693(02)00646-4"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      J. Algebra 258 (2002), 631–640. Theorem 1.1 bounds the orders of
+      primitive permutation groups. The blueprint cites it for the
+      block-tree reduction, whose simple-group estimate remains a
+      hypothesis there.
+  - title: "On the maximum orders of elements of finite almost simple groups and primitive permutation groups"
+    authors: ["Simon Guest", "Joy Morris", "Cheryl E. Praeger", "Pablo Spiga"]
+    id: "https://doi.org/10.1090/s0002-9947-2015-06293-x"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Trans. Amer. Math. Soc. 367 (2015), 7665–7694. Table 4 gives minimal
+      permutation degrees of finite simple groups of Lie type. The
+      blueprint cites it for the same reduction.
+  - title: "On minimal faithful permutation representations of finite groups"
+    authors: ["David Easdown", "Cheryl E. Praeger"]
+    id: "https://doi.org/10.1017/s0004972700027489"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Bull. Austral. Math. Soc. 38 (1988), 207–220. Theorem 3.1 concerns
+      the minimal permutation degrees of direct products of nonabelian
+      simple groups. The blueprint cites it for the same reduction.
+  - title: "Mathlib"
+    authors: ["The Mathlib Community"]
+    id: "https://github.com/leanprover-community/mathlib4"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Supplies the libraries for symmetric groups, primes, factorization,
+      probability and limits. The distinct-order proofs use Chebyshev's
+      prime-counting bounds as stated in Chebyshev.pi_ge' and
+      Chebyshev.eventually_primeCounting_le.
+  - title: "The law of uniform subgroup orders (blueprint)"
+    authors: ["Plasma AI"]
+    id: "https://github.com/plasma-ai/erdos-1163/blob/main/blueprint/proof.md"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      The blueprint accompanies the Lean development. Not refereed. It
+      describes the parity, prime-factor, and exponent limits and the
+      total-variation transfer. It gives the elementary distinct-order lower
+      bound and both upper bounds by counting valuations in dyadic prime
+      ranges.
+
+related_formalizations:
+  - id: "https://github.com/plasma-ai/erdos-1162/tree/06da04c85f98077d6ae3e5393f5b7a9915169efa"
+    relationship: "adapts"
+    note: >-
+      Plasma AI's Lean formalization of Erdős Problem 1162, licensed under
+      Apache-2.0. vendor/erdos-1162/ holds modules from commit
+      06da04c85f98077d6ae3e5393f5b7a9915169efa. They supply the
+      subgroup-count asymptotic credited to Amir Sarid, the labelled
+      configuration model, and the concentration and Gaussian limits for
+      the base-two logarithm of the order. The upper bounds for distinct
+      orders use its primitive permutation group order estimate.
+  - id: "https://github.com/aimir/symmetric-subgroup-asymptotics/tree/b1f33ddf5ce490475e4e915dc7b635d1a2d2fc84/formal"
+    relationship: "builds-on"
+    note: >-
+      Amir Sarid's Lean 4.30.0 development of the subgroup count, which
+      contains a proof term for the exponential-error endpoint from seven
+      named hypotheses. No upstream file is imported or vendored. The
+      vendored Erdős Problem 1162 proof follows Sarid's mathematics and, in
+      places, the statements and names of his Lean lemmas.
+
+status:
+  scope: >-
+    Comparator checks seven theorems. Four give the parity limit, the exact
+    prime-factor sets with probability tending to one, the Gaussian limit
+    for the exponent of two, and the total-variation approximation to the
+    explicit finite configuration law. Three concern the number of distinct
+    subgroup orders: the explicit lower bound, an existential upper bound,
+    and the upper bound with constant 125. The limits have no rates. The
+    order laws concern uniform subgroup sampling. The distinct-order bounds
+    give separate lower and upper constants.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-sol"]
+      framework: "Codex"
+      tool_setup: "Research with shell access."
+      prompting_notes: >-
+        GPT-6.2 Sol helped find the proofs of the order laws and the
+        distinct-order upper bounds, under human direction.
+    - method: "agent"
+      models: ["qwen4-max"]
+      framework: "OpenCode"
+      tool_setup: "Served through OpenRouter."
+      prompting_notes: >-
+        Qwen4 Max helped find the same proofs.
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: "Research with shell access."
+      prompting_notes: >-
+        Claude Opus 5.5 helped find the same proofs under human direction.
+    - method: "agent"
+      models: ["gpt-6.2-sol", "gpt-6.2-astra"]
+      framework: "Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake, and shell access."
+      prompting_notes: >-
+        GPT-6.2 Sol and GPT-6.2 Astra in Codex contributed to the Lean
+        formalization under human direction, including the distinct-order
+        lower and upper bounds.
+    - method: "agent"
+      models: ["claude-opus-5-5", "claude-fable-5-2"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4.35.0, Comparator, shell access, and web search."
+      prompting_notes: >-
+        Claude Opus 5.5 and Claude Fable 5.2 in Claude Code checked the
+        statements against the problem and its sources, organized the module
+        layout, contributed to the README, blueprint, and metadata, and ran
+        the verification, under human direction.
+  notes: >-
+    GPT-6.2 Sol in Codex, Qwen4 Max in OpenCode and Claude Opus 5.5 in
+    Claude Code found the proofs of the order laws and the distinct-order
+    upper bounds. The Lean formalization used Codex and Claude Code under
+    human direction. The Erdős Problem 1162 formalization records the
+    models and tools used to produce the vendored library.
+
+fidelity:
+  divergences: >-
+    Bloom's entry asks for a statistical description of the arithmetic
+    structure of the orders of subgroups of S_n and leaves the sampling
+    rule open. The uniform-order theorems choose uniformly among actual
+    subgroups of Equiv.Perm (Fin n), counting conjugate subgroups separately.
+    The probabilities are cardinality ratios. The prime-factor law gives
+    the set of prime divisors of the subgroup order. The Gaussian limit is
+    stated as convergence of cumulative distribution functions at every real
+    threshold. For n ≥ 2 the saddle equation determines the positive
+    r uniquely because its right side increases strictly for r > 0.
+    The values at n = 0 and 1 do not affect the limit. The total-variation
+    statement uses the same explicit finite law as the library's labelled configuration
+    theorem. Its error bound holds for all sets of orders at once in each
+    sufficiently large degree. The distinct-order theorems count
+    each attainable positive integer order once. All three bounds apply to
+    the natural logarithm of that count in every sufficiently large
+    degree. The totalized logarithm and division at n ≤ 1 are immaterial
+    to these eventual bounds.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The human project lead checked the seven statements in Challenge.lean
+    against the problem and confirmed that they formalize the claimed
+    result.
+    The mathematical arguments are given in blueprint/proof.md. The full
+    development, including the vendored library, builds on Lean v4.35.0.
+    Its only sorry warnings are the seven deliberate ones in Challenge.lean.
+    The seven theorems in Solution depend only on propext, Classical.choice
+    and Quot.sound. Lean proves that the explicit total-variation model
+    gives the same order probabilities as the labelled configuration law.
+    scripts/StatementCheck.lean writes out the sampling probabilities for
+    the prime-factor and total-variation laws as ratios of cardinalities.
+    It checks both unconditional upper bounds, the two-sided bound and
+    conditional upper bounds from the decomposition, primitive-group and
+    fixed-point estimates. It writes out the set of actual subgroup orders,
+    expands the decomposition hypothesis and checks axiom dependencies.
+    scripts/check-lean-sources.py passes. It checks the module headers and
+    the 10,000-line limit, requires valid UTF-8 and rejects .lean symlinks.
+    Comparator, from the toolchain's lake comparator, accepts all seven
+    theorems against Challenge.lean in its paranoid mode, with Lean's
+    default and paranoid kernels, lean4lean, NanoDa, con-leche and con-ron.
+    It exported the declarations from the built modules on macOS with its
+    sandbox disabled. Plasma AI has reviewed the proof internally. No
+    independent review of the formalization has been recorded.
+
+alignment:
+  namespace: "Erdos1163"
+  statements:
+    - source: "Erdős Problem 1163, uniform subgroup sampling"
+      lean: "Erdos1163.uniform_subgroup_order"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        In degree n, with probability tending to one the subgroup order is
+        2^k if n is even and 3 · 2^k if n is odd, for some natural k.
+    - source: "Erdős Problem 1163, the prime factors of a uniform subgroup order"
+      lean: "Erdos1163.uniform_subgroup_prime_factors"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        In even degree the set of prime factors is {2}, and in odd degree
+        it is {2, 3}, with probability tending to one.
+    - source: "Erdős Problem 1163, the distribution of the exponent of two"
+      lean: "Erdos1163.uniform_subgroup_exponent_gaussian"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        There is a positive saddle sequence for n ≥ 2. For this sequence the
+        explicitly centered and scaled exponent of two converges in
+        distribution to the standard normal.
+    - source: "Erdős Problem 1163, the full order distribution under uniform subgroup sampling"
+      lean: "Erdos1163.uniform_subgroup_order_total_variation_model"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every positive tolerance, in all sufficiently large degrees n,
+        the probabilities of every set of orders under uniform subgroup
+        sampling and under the explicit finite configuration law differ
+        by less than that tolerance.
+    - source: "Blueprint §5, the lower bound for distinct subgroup orders"
+      lean: "Erdos1163.distinct_order_count_lower"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The natural logarithm of the number of distinct attainable orders is
+        at least ((log 2)²/4) √(n/log n) for all sufficiently large n.
+    - source: "Blueprint §7, the matching upper bound for distinct subgroup orders"
+      lean: "Erdos1163.distinct_order_count_upper"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The natural logarithm of the number of distinct attainable orders
+        is at most C √(n/log n) for some C > 0 and all sufficiently large n.
+    - source: "Blueprint §7, the explicit upper bound for distinct subgroup orders"
+      lean: "Erdos1163.distinct_order_count_upper_explicit"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The natural logarithm of the number of distinct attainable orders
+        is at most 125 √(n/log n) for all sufficiently large n.
+
+acknowledgements: >-
+  Mathlib, Amir Sarid, Colva M. Roney-Dougal, Gareth Tracey, Max Marquardt,
+  John D. Dixon, and the authors of the other cited mathematical sources.
