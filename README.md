@@ -21,6 +21,8 @@ Dixon proved in 1969 that two independent uniform permutations generate `A_n` or
 
 Plasma AI derived the order laws from the vendored results and proved the distinct-order upper bounds with AI agents using the models GPT-6.2 Sol, Qwen4 Max, and Claude Opus 5.5, and wrote the Lean formalization with AI agents. The order laws rest on Sarid's subgroup count, and the distinct-order lower bound uses the prime-cycle construction of Beals, Chang, Gasarch and Torán, as credited below. Plasma AI has reviewed the proof internally. The [blueprint](blueprint/proof.md) gives the argument in prose, and `formalization.yaml` records the models and tools used in each phase.
 
+This formalization has been [registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000046).
+
 ## The argument
 
 The counting asymptotic from Erdős Problem 1162 shows that the number of subgroups is asymptotic to the number of labelled configurations. All but a vanishing fraction of configurations embed injectively into the subgroups, preserving order. For every `ε > 0`, in all sufficiently large degrees, `|Pr(|H_n| ∈ A) − Q_n(A)| < ε` for every set `A` of natural numbers, where `Q_n` is the configuration law in degree `n`. The order distribution is in `Erdos1163/OrderDistribution.lean`.
